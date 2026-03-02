@@ -1,141 +1,163 @@
-# MERN Portfolio Website (Production-Ready)
+# MERN Portfolio Website
 
-A complete MERN Portfolio project with JWT authentication, MongoDB Atlas integration, responsive Tailwind UI, dark mode, and an admin dashboard for project management.
+Production-ready MERN portfolio project with admin authentication, project CRUD management, contact form handling, and responsive Tailwind UI with dark mode.
 
-## Tech Stack
-- **MongoDB Atlas**
-- **Express.js**
-- **React.js (Vite)**
-- **Node.js**
-- **JWT + bcrypt auth**
-- **Tailwind CSS**
+## Project Description
+This project includes:
+- **Backend (Express + MongoDB Atlas)** for project APIs, contact submissions, and JWT-based admin login.
+- **Frontend (React + Tailwind)** for a professional portfolio website with Home, About, Projects, Contact, Admin Login, and Admin Dashboard pages.
+- **Admin tools** to add/edit/delete portfolio projects securely using JWT-protected routes.
 
 ## Folder Structure
 
 ```text
 mern-portfolio/
+├── .env.example
+├── .gitignore
+├── package.json
+├── README.md
 ├── client/
-│   ├── src/
-│   │   ├── api/
-│   │   │   └── axios.js
-│   │   ├── components/
-│   │   │   └── Navbar.jsx
-│   │   ├── context/
-│   │   │   └── ThemeContext.jsx
-│   │   ├── layouts/
-│   │   │   └── MainLayout.jsx
-│   │   ├── pages/
-│   │   │   ├── About.jsx
-│   │   │   ├── AdminDashboard.jsx
-│   │   │   ├── AdminLogin.jsx
-│   │   │   ├── Contact.jsx
-│   │   │   ├── Home.jsx
-│   │   │   └── Projects.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
 │   ├── .env.example
-│   ├── index.html
 │   ├── package.json
+│   ├── index.html
 │   ├── postcss.config.js
 │   ├── tailwind.config.js
-│   └── vite.config.js
-├── server/
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── db.js
-│   │   ├── controllers/
-│   │   │   ├── authController.js
-│   │   │   ├── contactController.js
-│   │   │   └── projectController.js
-│   │   ├── middleware/
-│   │   │   ├── authMiddleware.js
-│   │   │   └── errorMiddleware.js
-│   │   ├── models/
-│   │   │   ├── Admin.js
-│   │   │   ├── Contact.js
-│   │   │   └── Project.js
-│   │   ├── routes/
-│   │   │   ├── authRoutes.js
-│   │   │   ├── contactRoutes.js
-│   │   │   └── projectRoutes.js
-│   │   ├── seed/
-│   │   │   └── seed.js
-│   │   └── index.js
-│   ├── .env.example
-│   └── package.json
-├── package.json
-└── README.md
+│   ├── vite.config.js
+│   └── src/
+│       ├── api/axios.js
+│       ├── components/Navbar.jsx
+│       ├── context/ThemeContext.jsx
+│       ├── layouts/MainLayout.jsx
+│       ├── pages/
+│       │   ├── Home.jsx
+│       │   ├── About.jsx
+│       │   ├── Projects.jsx
+│       │   ├── Contact.jsx
+│       │   ├── AdminLogin.jsx
+│       │   └── AdminDashboard.jsx
+│       ├── index.css
+│       └── main.jsx
+└── server/
+    ├── .env.example
+    ├── package.json
+    └── src/
+        ├── config/db.js
+        ├── controllers/
+        ├── middleware/
+        ├── models/
+        ├── routes/
+        ├── seed/seed.js
+        └── index.js
 ```
 
-## Backend API Endpoints
+## Setup Instructions
 
-### Public
-- `GET /api/projects` - Fetch all projects.
-- `POST /api/contact` - Save a contact message.
-- `POST /api/auth/login` - Admin login and JWT token.
+### 1) Clone and enter project
+```bash
+cd mern-portfolio
+```
 
-### Protected (JWT)
-- `POST /api/projects` - Create project.
-- `PUT /api/projects/:id` - Update project.
-- `DELETE /api/projects/:id` - Delete project.
+### 2) Install dependencies
+```bash
+npm run install:all
+```
 
-## MongoDB Seed Data
+### 3) Configure environment files
+```bash
+cp server/.env.example server/.env
+cp client/.env.example client/.env
+```
 
-Sample data is provided in `server/src/seed/seed.js`:
-- 2 example portfolio projects.
-- 1 admin user created from env vars (`ADMIN_EMAIL`, `ADMIN_PASSWORD`) with hashed password.
+### 4) Run in development
+Terminal 1:
+```bash
+npm run dev:server
+```
 
-Run seed:
+Terminal 2:
+```bash
+npm run dev:client
+```
 
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:5000`
+
+### 5) Seed sample data (optional)
 ```bash
 cd server
 npm run seed
 ```
 
-## Step-by-Step Run Instructions
+## Environment Variables
 
-1. **Clone and enter project**
-   ```bash
-   cd mern-portfolio
-   ```
+### Root reference (`.env.example`)
+Contains combined reference values for client + server.
 
-2. **Install dependencies**
-   ```bash
-   npm run install:all
-   ```
+### Server (`server/.env`)
+| Variable | Description |
+|---|---|
+| `PORT` | Express server port |
+| `MONGO_URI` | MongoDB Atlas connection string |
+| `JWT_SECRET` | Secret key for signing JWT |
+| `CLIENT_URL` | Frontend URL for CORS |
+| `ADMIN_EMAIL` | Seeded admin login email |
+| `ADMIN_PASSWORD` | Seeded admin login password |
 
-3. **Configure environment variables**
-   - Create `server/.env` from `server/.env.example`.
-   - Create `client/.env` from `client/.env.example`.
+### Client (`client/.env`)
+| Variable | Description |
+|---|---|
+| `VITE_API_BASE_URL` | Backend API base URL (e.g. `http://localhost:5000/api`) |
 
-4. **Run backend**
-   ```bash
-   npm run dev:server
-   ```
+## Production Build Script
+From repo root:
+```bash
+npm run build
+```
+This runs the Vite production build for the frontend (`client/dist`).
 
-5. **Run frontend (new terminal)**
-   ```bash
-   npm run dev:client
-   ```
+## API Summary
 
-6. **Open app**
-   - Frontend: `http://localhost:5173`
-   - Backend: `http://localhost:5000`
+### Public Routes
+- `GET /api/projects`
+- `POST /api/contact`
+- `POST /api/auth/login`
 
-7. **Optional seed**
-   ```bash
-   cd server
-   npm run seed
-   ```
+### Protected Routes (JWT Bearer token)
+- `POST /api/projects`
+- `PUT /api/projects/:id`
+- `DELETE /api/projects/:id`
 
-## Meaningful Commit Message Examples
-- `feat(server): add JWT-protected project CRUD endpoints`
-- `feat(client): build responsive projects grid with API integration`
-- `feat(theme): implement dark mode toggle with persisted preference`
-- `docs: add setup guide and full architecture overview`
+## Deploy Instructions
 
-## Production Notes
-- Set strong `JWT_SECRET` in production.
-- Configure CORS `CLIENT_URL` to your deployed frontend domain.
-- Use HTTPS and secret management (e.g., Vercel/Render environment variables).
-- Add rate limiting and request sanitization before public release.
+### Deploy Backend to Render
+1. Push repo to GitHub.
+2. Create a **Web Service** in Render and set **Root Directory** to `mern-portfolio/server`.
+3. Build command: `npm install`
+4. Start command: `npm start`
+5. Add env vars in Render dashboard:
+   - `PORT=10000` (or Render-provided port)
+   - `MONGO_URI`
+   - `JWT_SECRET`
+   - `CLIENT_URL` (your Vercel frontend URL)
+   - `ADMIN_EMAIL`
+   - `ADMIN_PASSWORD`
+6. Deploy and verify `GET /api/health`.
+
+### Deploy Frontend to Vercel
+1. Import repo in Vercel.
+2. Set **Root Directory** to `mern-portfolio/client`.
+3. Framework preset: **Vite**.
+4. Build command: `npm run build`
+5. Output directory: `dist`
+6. Add env var:
+   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api`
+7. Deploy and test admin login + project CRUD flow.
+
+## Sample Seed Data
+- Defined in `server/src/seed/seed.js` with two projects and one admin user.
+- Admin password is hashed by Mongoose pre-save hook in `Admin` model.
+
+## Suggested Commit Messages
+- `feat(devops): add root .gitignore and unified env example`
+- `docs(deploy): add Render and Vercel deployment guide`
+- `build: add root production build and start scripts`
