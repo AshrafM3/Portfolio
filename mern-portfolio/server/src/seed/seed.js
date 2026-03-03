@@ -1,3 +1,9 @@
+import dns from 'dns';
+
+// 🔥 Force Node to use IPv4 + explicit DNS servers
+dns.setDefaultResultOrder('ipv4first');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
 import dotenv from 'dotenv';
 import connectDB from '../config/db.js';
 import Admin from '../models/Admin.js';
@@ -47,3 +53,4 @@ const seedData = async () => {
 };
 
 seedData();
+
